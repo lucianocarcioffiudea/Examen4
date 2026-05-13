@@ -9,6 +9,11 @@ pg_get_serial_sequence('cambiomoneda', 'id'),
 (SELECT MAX(id) FROM cambiomoneda)
 );
 
+SELECT setval(
+    pg_get_serial_sequence('pais', 'id'),
+    (SELECT MAX(id) FROM pais)
+);
+
 --- Actualizamos primero las monedas
 INSERT INTO moneda
 (moneda,sigla)
